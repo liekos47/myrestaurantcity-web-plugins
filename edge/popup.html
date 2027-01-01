@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MyRestaurantCity Status</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>MyRestaurantCity Status</h1>
+    <p id="state" role="status">Looking for the game</p>
+    <div id="top" hidden>
+      <div id="sign" role="img"><img id="signArt" alt=""><span id="signTime"></span></div>
+      <div id="chips">
+        <span id="mailChip" role="img"><img src="art/HudMessage-1.svg" alt=""><b></b></span>
+        <span id="fixChip" role="img"><img src="art/HudDecorate-1.svg" alt=""><i hidden>!</i></span>
+        <span id="gardenChip" role="img"><img src="art/LevelUpIcons-4.svg" alt=""><i class="stars" hidden><s></s><s></s><s></s><s></s></i></span>
+      </div>
+      <div id="stall"><h2>Today's market</h2><ul id="market"></ul><p id="marketReset" title="The market changes every day at 8 PM Malaysia time"></p></div>
+    </div>
+  </header>
+  <main>
+    <section id="oldCard" hidden><p>The plugin was updated, but this game page still uses the old version. Press the reload arrow on the browser's extensions page, then refresh the game.</p></section>
+    <section id="marketOld" hidden><p id="marketNote"></p></section>
+    <section id="playerCard" hidden>
+      <div class="who"><span class="frame"><span><img id="portrait" src="art/HudLevelIcon-1.svg" alt=""></span></span><div><h2 id="restaurant"></h2><span id="rating" role="img" hidden><span></span></span><p id="where"></p></div>
+        <button type="button" id="fold" aria-controls="facts" aria-label="Player details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 9 8-9"/></svg></button></div>
+      <dl id="facts"></dl>
+    </section>
+    <section id="closedCard">
+      <h2><img src="art/LevelUpIcons-3.svg" alt="">Nothing to show yet</h2>
+      <p id="help">Open MyRestaurantCity in this browser and wait until your restaurant has loaded.</p>
+      <div class="buttons" id="access" hidden><button type="button" id="allow" class="green">Allow access</button></div>
+    </section>
+    <section id="coinCard" hidden>
+      <h2><img src="art/CoinRewardIcon-1.svg" alt="">Coin estimate</h2>
+      <div><p id="coinTotal"></p><p id="coinHour"></p></div>
+    </section>
+  </main>
+  <footer><div class="links"><a id="kofi" href="https://ko-fi.com/liekos47" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a><a id="issue" href="https://github.com/liekos47/myrestaurantcity-web-plugins/issues" target="_blank" rel="noopener noreferrer">Report issue</a></div><p>Version <span id="version"></span>. Unofficial. It only reads the game.</p></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
