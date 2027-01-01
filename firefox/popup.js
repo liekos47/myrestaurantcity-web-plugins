@@ -165,7 +165,9 @@ $("kingOn").addEventListener("change", () => {
   const on = $("kingOn").checked;
   chrome.storage.local.set({ kingOn: on });
   if (on) chrome.notifications.create("king-on", { type: "basic", iconUrl: chrome.runtime.getURL("icons/greg.png"), title: "Gourmet King alert is on", message: "You will see a message like this when he appears where you are." });
-  else chrome.notifications.clear("king-on");
+  else chrome.notifications.getAll((all) => {
+    for (const id of Object.keys(all || {})) if (id.startsWith("king-")) chrome.notifications.clear(id);
+  });
 });
 $("allow").addEventListener("click", () => chrome.permissions.request({ origins: PAGES }).then(show, () => {
 }));
