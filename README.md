@@ -22,33 +22,33 @@ Rest your mouse on an icon to see more details.
 
 ## Install
 
-First, press the green **Code** button at the top of this page, choose **Download ZIP**, and unzip it. Keep the folder: the browser needs it.
+First, open the [latest release](https://github.com/liekos47/myrestaurantcity-web-plugins/releases/latest) and download the zip for your browser, under **Assets**. Unzip it and keep the folder: the browser needs it.
 
 ### Chrome (111 or later)
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
-3. Press **Load unpacked** and pick the `chrome` folder.
+3. Press **Load unpacked** and pick the unzipped folder (the one with `manifest.json` in it).
 4. Refresh the game page.
 
 ### Edge (111 or later)
 
 1. Open `edge://extensions`.
 2. Turn on **Developer mode**.
-3. Press **Load unpacked** and pick the `edge` folder.
+3. Press **Load unpacked** and pick the unzipped folder (the one with `manifest.json` in it).
 4. Refresh the game page.
 
 ### Firefox (128 or later)
 
 1. Open `about:debugging#/runtime/this-firefox`.
-2. Press **Load Temporary Add-on** and pick `manifest.json` in the `firefox` folder.
+2. Press **Load Temporary Add-on** and pick `manifest.json` in the unzipped folder.
 3. Refresh the game page.
 
 Firefox removes the plugin when you close it, so you need to load it again next time.
 
 ## Update
 
-1. Download the new ZIP and replace your old folder with it.
+1. Download the new zip from the [latest release](https://github.com/liekos47/myrestaurantcity-web-plugins/releases/latest) and replace the files in your old folder with the new ones.
 2. Press the reload arrow on the plugin in your browser's extensions page. In Firefox, load it again.
 3. Refresh the game page.
 
