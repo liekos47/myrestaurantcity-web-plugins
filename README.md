@@ -4,7 +4,7 @@ See how your restaurant is doing in one small popup, without leaving what you're
 
 It only reads the game. It doesn't play for you or change anything in your game.
 
-![The popup with the opening timer, today's market, your restaurant's details and the coin estimate](images/popup.png)
+<img src="images/popup.png" width="340" alt="The popup with the opening timer, today's market, your restaurant's details, the coin estimate, the Gourmet King and the Food Quiz">
 
 ## What it shows
 
