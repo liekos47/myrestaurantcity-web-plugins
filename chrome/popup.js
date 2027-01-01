@@ -25,10 +25,13 @@ const say = (e, text) => {
     e.setAttribute("aria-label", text);
   }
 };
-const KING = { home: "The Gourmet King is at your restaurant", visit: "The Gourmet King is at the restaurant you are visiting", street: "The Gourmet King is on the street you are looking at" };
-function showTop({ player: who, mail, sign, king }) {
-  $("king").hidden = !KING[king];
-  if (KING[king]) $("king").title = KING[king];
+const KING = { home: "He is at your restaurant!", visit: "He is at this restaurant!", street: "He is on this street!" };
+function showKing(where) {
+  $("kingCard").classList.toggle("here", !!KING[where]);
+  const text = KING[where] || "Not here right now";
+  if ($("kingWhere").textContent !== text) $("kingWhere").textContent = text;
+}
+function showTop({ player: who, mail, sign }) {
   const room = who.room, garden = room?.garden, away = "shows while you are in your restaurant";
   const timed = sign?.left != null && (sign.state === "open" || sign.state === "collect"), s = timed ? Math.floor(sign.left / 1e3) : 0, two = (n) => String(n).padStart(2, "0");
   const time = timed ? `${Math.floor(s / 3600)}h: ${two(Math.floor(s / 60) % 60)}m: ${two(s % 60)}s` : "";
@@ -143,8 +146,9 @@ async function show() {
   if (allowed) set("help", tabs ? "Wait until your restaurant has loaded. If nothing changes, refresh the game page." : "Open MyRestaurantCity in this browser and wait until your restaurant has loaded.");
   $("closedCard").hidden = !!status;
   $("state").hidden = !!status && allowed;
-  $("top").hidden = $("playerCard").hidden = $("coinCard").hidden = !status;
-  $("oldCard").hidden = !status || status.reader === 5;
+  $("top").hidden = $("playerCard").hidden = $("coinCard").hidden = $("kingCard").hidden = $("quizCard").hidden = !status;
+  showKing(status?.king);
+  $("oldCard").hidden = !status || status.reader === 6;
   if (status) {
     showTop(status);
     showPlayer(status);
@@ -152,9 +156,11 @@ async function show() {
   }
   showMarket(status?.market);
 }
-chrome.storage.local.get({ kingOn: false }).then((s) => {
+chrome.storage.local.get({ kingOn: false, quizOn: false }).then((s) => {
   $("kingOn").checked = s.kingOn;
+  $("quizOn").checked = s.quizOn;
 });
+$("quizOn").addEventListener("change", () => chrome.storage.local.set({ quizOn: $("quizOn").checked }));
 $("kingOn").addEventListener("change", () => {
   const on = $("kingOn").checked;
   chrome.storage.local.set({ kingOn: on });

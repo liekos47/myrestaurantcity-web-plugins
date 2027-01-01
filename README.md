@@ -2,7 +2,7 @@
 
 See how your restaurant is doing in one small popup, without leaving what you're doing in the game. For Chrome, Edge and Firefox.
 
-It only reads the game. It doesn't play for you, change anything or give you an advantage.
+It only reads the game. It doesn't play for you or change anything in your game.
 
 ![The popup with the opening timer, today's market, your restaurant's details and the coin estimate](images/popup.png)
 
@@ -13,7 +13,8 @@ It only reads the game. It doesn't play for you, change anything or give you an 
 - **Clean and repair:** a yellow **!** when there is litter or something is broken
 - **Garden:** sparkles when something is ready to harvest
 - **Today's market:** the three ingredients, their prices and a countdown to the next reset (8 PM Malaysia time)
-- **Gourmet King:** he appears in the popup when he is at your restaurant, one you're visiting, or the street you're looking at. You can also switch on a notification for it
+- **Gourmet King:** his card tells you when he is at your restaurant, one you're visiting, or the street you're looking at. You can also switch on a notification for it
+- **Food Quiz:** switch it on, and a green ring marks the right answer when you open a quiz letter. You still click it yourself. The site lists the same answers on its [food quiz page](https://myrestaurantcity.com/food-quiz)
 - **Your restaurant:** star rating, level, coins, gourmet points, popularity, staff and customers
 - **Coin estimate:** about how many coins you earn a minute and an hour
 
@@ -74,7 +75,7 @@ Those only show while you're in your own restaurant.
 Stay in your open restaurant for about 3 minutes. Refreshing the game starts it again.
 
 **The Gourmet King alert doesn't show.**
-Switch on **Gourmet King alert** in the popup. A first notification should appear at once. If it doesn't, check that your computer allows notifications from your browser and that Do Not Disturb is off. The alert works only while the game is open, and only for the place you're in.
+Switch on **Alert** on the Gourmet King card in the popup. A first notification should appear at once. If it doesn't, check that your computer allows notifications from your browser and that Do Not Disturb is off. The alert works only while the game is open, and only for the place you're in.
 
 **The market is out of date.**
 The game loads the market when the page opens, so refresh it after the reset.
@@ -84,6 +85,7 @@ The game loads the market when the page opens, so refresh it after the reset.
 - The plugin works only on myrestaurantcity.com.
 - It sends nothing to anyone. There is no tracking and no advertising.
 - From your inbox it uses only the number of letters, never who sent them or what they say.
+- The Food Quiz ring is off until you switch it on. It then reads the open quiz to find the right answer.
 - The Gourmet King alert is off until you switch it on. It's made on your own computer.
 - Your character's picture, your player and restaurant name, and your choices in the popup are saved only in your browser. Removing the plugin deletes them.
 

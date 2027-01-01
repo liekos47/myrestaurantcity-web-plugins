@@ -173,8 +173,26 @@
       document.dispatchEvent(new CustomEvent("rc-status-king", { detail: here.where }));
     }
   }), 1e3);
+  function quizAnswer(g) {
+    const Quiz = g.ui?.mail?.WorldQuiz, F = "com_playfish_games_cooking_ui_mail_WorldQuiz_", S = window.RCShim;
+    const quiz = Quiz && (g.ui.WorldPopUp?.activePopUp || []).find((w) => w instanceof Quiz);
+    if (!quiz || quiz[F + "answered"] || quiz[F + "timeUpMovieClip"] || quiz[F + "scene"].currentLabel !== "idle") return "";
+    const right = quiz[F + "choiceButtons"].find((b2) => b2.correct);
+    if (!right || !right.stage) return "";
+    const panel = right.mc_content.getChildAt(0);
+    const b = panel.getBounds(S.stage), [x, y] = S.stageToClient(b.x, b.y), [x2, y2] = S.stageToClient(b.x + b.width, b.y + b.height);
+    return [x, y, x2 - x, y2 - y].every(Number.isFinite) && x2 > x && y2 > y ? JSON.stringify([x, y, x2 - x, y2 - y]) : "";
+  }
+  let ring = "";
+  setInterval(() => {
+    const g = game(), now = g && safely(() => quizAnswer(g)) || "";
+    if (now !== ring) {
+      ring = now;
+      document.dispatchEvent(new CustomEvent("rc-status-quiz", { detail: now }));
+    }
+  }, 150);
   document.addEventListener("rc-status-ask", () => {
     const g = game(), who = g && safely(() => player(g));
-    document.dispatchEvent(new CustomEvent("rc-status-answer", { detail: JSON.stringify(who ? { found: true, reader: 5, king: safely(() => king(g)?.where) ?? null, rating: safely(() => rating(g)), player: who, earning: earning(), mail: safely(() => mail(g)), sign: safely(() => sign(g)), picture: portrait, market: safely(() => market(g)) } : { found: false }) }));
+    document.dispatchEvent(new CustomEvent("rc-status-answer", { detail: JSON.stringify(who ? { found: true, reader: 6, king: safely(() => king(g)?.where) ?? null, rating: safely(() => rating(g)), player: who, earning: earning(), mail: safely(() => mail(g)), sign: safely(() => sign(g)), picture: portrait, market: safely(() => market(g)) } : { found: false }) }));
   });
 })();

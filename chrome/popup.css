@@ -139,54 +139,7 @@ h2 img,
     1px -1px #222,
     -1px -1px #222;
 }
-#king {
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 58px;
-  margin-right: -16px;
-}
-#king[hidden] {
-  display: none;
-}
-#king p {
-  position: relative;
-  margin: 0;
-  padding: 5px 7px;
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  font:
-    700 12px/1.25 Huggable,
-    "Arial Rounded MT Bold",
-    sans-serif;
-  text-align: center;
-}
-#king p::after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  margin-top: -5px;
-  background: var(--paper);
-  border: solid var(--line);
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-}
-#king img {
-  flex: none;
-  width: 47px;
-  height: 58px;
-  object-fit: contain;
-}
 #chips {
-  grid-row: 3;
   grid-column: 1;
   display: flex;
   justify-content: space-between;
@@ -452,28 +405,53 @@ dd {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-#kingCard {
+.option {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  padding: 7px 14px;
+  padding: 6px 14px;
 }
-#kingCard label {
-  cursor: pointer;
+.option[hidden] {
+  display: none;
 }
-#kingCard b {
-  display: block;
-  font:
-    700 14px/1.3 Huggable,
-    "Arial Rounded MT Bold",
-    sans-serif;
+.option > img {
+  flex: none;
+  width: 36px;
+  height: 44px;
+  margin: 0 -3px;
+  object-fit: contain;
 }
-#kingCard span {
+#kingCard > img {
+  opacity: .4;
+}
+#quizCard > img {
+  height: 34px;
+}
+#kingCard.here > img {
+  opacity: 1;
+}
+.option > div {
+  flex: 1;
+  min-width: 0;
+}
+.option p {
+  margin: 1px 0 0;
   color: var(--soft);
   font-size: 12px;
 }
-#kingOn {
+#kingCard.here p {
+  color: #2b7a12;
+  font-weight: 700;
+}
+.option label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 12px;
+  cursor: pointer;
+}
+.switch {
   flex: none;
   appearance: none;
   position: relative;
@@ -485,7 +463,7 @@ dd {
   border-radius: 12px;
   cursor: pointer;
 }
-#kingOn::after {
+.switch::after {
   content: "";
   position: absolute;
   left: 2px;
@@ -497,13 +475,13 @@ dd {
   border-radius: 50%;
   box-sizing: border-box;
 }
-#kingOn:checked {
+.switch:checked {
   background: #a5e81e;
 }
-#kingOn:checked::after {
+.switch:checked::after {
   left: 22px;
 }
-#kingOn:focus-visible {
+.switch:focus-visible {
   outline: 3px solid #24476f;
   outline-offset: 2px;
 }
@@ -518,7 +496,7 @@ dd {
   font-variant-numeric: tabular-nums;
 }
 #stall {
-  grid-area: 1 / 2 / 4 / 3;
+  grid-area: 1 / 2 / 3 / 3;
   align-self: start;
   padding: 5px;
   background: #e4b86a;
