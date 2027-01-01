@@ -158,8 +158,23 @@
     const shop = g.ui.WorldIngredientShopPopUp, items = shop.shopIngredientItems.slice(0, 3);
     return items.length ? { loaded: Math.round(performance.timeOrigin), items: items.map((item, at) => ({ id: Number(item.id), name: item.name, price: Number(shop.shopIngredientPrices[at]) })) } : null;
   }
+  function king(g) {
+    const P = "com_playfish_games_cooking_", world = g.Engine.curWorld, street = !!g.WorldStreet && world instanceof g.WorldStreet;
+    const who = street ? world[P + "WorldStreet_foodKing"] : world === g.WorldRestaurantPlay?.instance ? world?.[P + "WorldRestaurantPlay_foodKing"] : null, actor = street ? who?.streetActor : who?.roomActor;
+    if (!actor || actor.parent === null || who[P + "foodking_FoodKing_timerOn"]) return null;
+    if (!street && actor[P + "actors_FoodkingActor_state"] === 1 && actor.speedX === 0 && actor.speedY === 0) return null;
+    return { who, where: street ? "street" : world.visitMode ? "visit" : "home" };
+  }
+  let told = null;
+  setInterval(() => safely(() => {
+    const g = game(), here = g && king(g);
+    if (here && here.who !== told) {
+      told = here.who;
+      document.dispatchEvent(new CustomEvent("rc-status-king", { detail: here.where }));
+    }
+  }), 1e3);
   document.addEventListener("rc-status-ask", () => {
     const g = game(), who = g && safely(() => player(g));
-    document.dispatchEvent(new CustomEvent("rc-status-answer", { detail: JSON.stringify(who ? { found: true, reader: 4, rating: safely(() => rating(g)), player: who, earning: earning(), mail: safely(() => mail(g)), sign: safely(() => sign(g)), picture: portrait, market: safely(() => market(g)) } : { found: false }) }));
+    document.dispatchEvent(new CustomEvent("rc-status-answer", { detail: JSON.stringify(who ? { found: true, reader: 5, king: safely(() => king(g)?.where) ?? null, rating: safely(() => rating(g)), player: who, earning: earning(), mail: safely(() => mail(g)), sign: safely(() => sign(g)), picture: portrait, market: safely(() => market(g)) } : { found: false }) }));
   });
 })();

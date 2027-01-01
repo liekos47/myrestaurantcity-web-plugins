@@ -11,6 +11,7 @@
     <p id="state" role="status">Looking for the game</p>
     <div id="top" hidden>
       <div id="sign" role="img"><img id="signArt" alt=""><span id="signTime"></span></div>
+      <div id="king" hidden><p>The King is here!</p><img src="art/Greg.svg" alt=""></div>
       <div id="chips">
         <span id="mailChip" role="img"><img src="art/HudMessage-1.svg" alt=""><b></b></span>
         <span id="fixChip" role="img"><img src="art/HudDecorate-1.svg" alt=""><i hidden>!</i></span>
@@ -35,6 +36,10 @@
     <section id="coinCard" hidden>
       <h2><img src="art/CoinRewardIcon-1.svg" alt="">Coin estimate</h2>
       <div><p id="coinTotal"></p><p id="coinHour"></p></div>
+    </section>
+    <section id="kingCard">
+      <label for="kingOn"><b>Gourmet King alert</b><span>Windows notification when he appears</span></label>
+      <input type="checkbox" role="switch" id="kingOn">
     </section>
   </main>
   <footer><div class="links"><a id="kofi" href="https://ko-fi.com/liekos47" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a><a id="issue" href="https://github.com/liekos47/myrestaurantcity-web-plugins/issues" target="_blank" rel="noopener noreferrer">Report issue</a></div><p>Version <span id="version"></span>. Unofficial. It only reads the game.</p></footer>

@@ -10,3 +10,9 @@ chrome.runtime.onMessage.addListener((message, _sender, reply) => {
   document.dispatchEvent(new CustomEvent("rc-status-ask"));
   reply(status);
 });
+document.addEventListener("rc-status-king", async (e) => {
+  try {
+    if ((await chrome.storage.local.get({ kingOn: false })).kingOn) await chrome.runtime.sendMessage({ king: String(e.detail) });
+  } catch {
+  }
+});

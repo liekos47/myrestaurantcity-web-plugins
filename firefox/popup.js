@@ -25,7 +25,10 @@ const say = (e, text) => {
     e.setAttribute("aria-label", text);
   }
 };
-function showTop({ player: who, mail, sign }) {
+const KING = { home: "The Gourmet King is at your restaurant", visit: "The Gourmet King is at the restaurant you are visiting", street: "The Gourmet King is on the street you are looking at" };
+function showTop({ player: who, mail, sign, king }) {
+  $("king").hidden = !KING[king];
+  if (KING[king]) $("king").title = KING[king];
   const room = who.room, garden = room?.garden, away = "shows while you are in your restaurant";
   const timed = sign?.left != null && (sign.state === "open" || sign.state === "collect"), s = timed ? Math.floor(sign.left / 1e3) : 0, two = (n) => String(n).padStart(2, "0");
   const time = timed ? `${Math.floor(s / 3600)}h: ${two(Math.floor(s / 60) % 60)}m: ${two(s % 60)}s` : "";
@@ -141,7 +144,7 @@ async function show() {
   $("closedCard").hidden = !!status;
   $("state").hidden = !!status && allowed;
   $("top").hidden = $("playerCard").hidden = $("coinCard").hidden = !status;
-  $("oldCard").hidden = !status || status.reader === 4;
+  $("oldCard").hidden = !status || status.reader === 5;
   if (status) {
     showTop(status);
     showPlayer(status);
@@ -149,6 +152,15 @@ async function show() {
   }
   showMarket(status?.market);
 }
+chrome.storage.local.get({ kingOn: false }).then((s) => {
+  $("kingOn").checked = s.kingOn;
+});
+$("kingOn").addEventListener("change", () => {
+  const on = $("kingOn").checked;
+  chrome.storage.local.set({ kingOn: on });
+  if (on) chrome.notifications.create("king-on", { type: "basic", iconUrl: chrome.runtime.getURL("icons/greg.png"), title: "Gourmet King alert is on", message: "You will see a message like this when he appears where you are." });
+  else chrome.notifications.clear("king-on");
+});
 $("allow").addEventListener("click", () => chrome.permissions.request({ origins: PAGES }).then(show, () => {
 }));
 chrome.storage.local.remove(["discordHook", "discordLast", "discordOn", "discordMin"]);

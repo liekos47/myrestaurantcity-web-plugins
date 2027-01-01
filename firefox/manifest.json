@@ -2,11 +2,17 @@
   "manifest_version": 3,
   "name": "MyRestaurantCity Status (unofficial)",
   "short_name": "RC Status",
-  "version": "1.0.19",
+  "version": "1.0.21",
   "description": "Shows your restaurant's status, coin estimate and today's ingredient market. Only reads the game.",
   "permissions": [
-    "storage"
+    "storage",
+    "notifications"
   ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
   "host_permissions": [
     "https://myrestaurantcity.com/*",
     "https://www.myrestaurantcity.com/*"
