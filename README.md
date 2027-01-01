@@ -21,6 +21,10 @@ It only reads the game. It doesn't play for you, change anything or give you an 
 
 Rest your mouse on an icon to see more details.
 
+The Gourmet King alert looks like this on Windows:
+
+![A Windows notification that says: The Gourmet King is here! He is at your restaurant.](images/king-alert.png)
+
 ## Install
 
 First, open the [latest release](https://github.com/liekos47/myrestaurantcity-web-plugins/releases/latest) and download the zip for your browser, under **Assets**. Unzip it and keep the folder: the browser needs it.
